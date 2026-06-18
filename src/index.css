@@ -1,0 +1,1407 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (MOBILE FIRST PRINCIPLES)
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --primary: #F8BBD9;
+    --pink-premium: #E8A0BF;
+    --pink-dark: #D46A92;
+    --gold: #D4AF37;
+    --white: #FFFFFF;
+    --black-cinema: #0D0B0C;
+    
+    /* Estética Lírio Rosa */
+    --btn-rose-top: #fff0f5;
+    --btn-rose-mid: #ffd3e2;
+    --btn-rose-base: #f69fb9;
+    --btn-gold-border: rgba(212, 175, 55, 0.38);
+    --btn-text-plum: #5a1232;
+    --btn-glow-shadow: rgba(246, 159, 185, 0.35);
+    
+    /* Cores de Fundo de Cetim Escuro (Abertura e Final) */
+    --bg-satin-dark-1: #230715;
+    --bg-satin-dark-2: #12020a;
+    --bg-satin-glow: rgba(246, 159, 185, 0.12);
+    
+    /* Cores de Texto Gerais */
+    --text-satin-light: #ffebf4;
+    --text-satin-light-soft: rgba(255, 235, 244, 0.72);
+    --dark-text: #4a0e23;
+    --dark-text-soft: #701d42;
+    
+    /* Fonts */
+    --font-title: 'Playfair Display', Georgia, serif;
+    --font-text: 'Lora', Georgia, serif;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root, .experience-app {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Proíbe o scroll livre do navegador */
+    background-color: #fff6f9;
+    font-family: var(--font-text);
+    color: var(--dark-text);
+    text-align: center;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Suporte de cor de texto para os Atos Escuros */
+.act-1-wrapper, .act-final-wrapper {
+    color: var(--text-satin-light) !important;
+}
+
+/* Barra de progresso sutil na estética do botão */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--btn-gold-border) 0%, var(--btn-rose-mid) 50%, var(--btn-rose-base) 100%);
+    box-shadow: 0 2px 10px rgba(212, 66, 146, 0.4);
+    z-index: 10000;
+    transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Safe Area & Padding Rígido Mobile */
+.experience-app {
+    position: relative;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* ==========================================================================
+   BACKGROUND EFFECTS (Fundo Vivo)
+   ========================================================================== */
+.background-effects-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Força o fundo e as pétalas a ficarem na camada física mais baixa de todas */
+    pointer-events: none;
+}
+
+#effectsCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.dynamic-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: background 2.5s ease-in-out;
+}
+
+
+.dynamic-gradient.act-1 { background: linear-gradient(135deg, var(--bg-satin-dark-1) 0%, var(--bg-satin-dark-2) 100%); }
+.dynamic-gradient.act-2 { background: linear-gradient(135deg, #fffcfd 0%, #ffeef4 50%, #ffd3e2 100%); }
+.dynamic-gradient.act-3 { background: linear-gradient(135deg, #fffbfd 0%, #fff0f5 55%, #ffdae5 100%); }
+.dynamic-gradient.act-4 { background: linear-gradient(135deg, #fffafc 0%, #ffedf3 60%, #ffd0e0 100%); }
+.dynamic-gradient.act-5 { background: linear-gradient(135deg, #fffbfd 0%, #ffeef4 50%, #ffdae5 100%); }
+.dynamic-gradient.act-6 { background: linear-gradient(135deg, #fffcfd 0%, #fff1f6 60%, #ffd3e2 100%); }
+.dynamic-gradient.act-7 { background: linear-gradient(to bottom, #1f0513 0%, #0d0107 100%); }
+
+.mist-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: hidden;
+    opacity: 0.5;
+}
+
+
+
+
+
+.mist-cloud {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 187, 217, 0.2) 0%, rgba(253, 238, 244, 0) 70%);
+    filter: blur(50px);
+}
+
+.mist-1 {
+    width: 320px;
+    height: 320px;
+    top: -30px;
+    left: -80px;
+    animation: floatMist1 35s infinite alternate ease-in-out;
+}
+
+.mist-2 {
+    width: 360px;
+    height: 360px;
+    bottom: -80px;
+    right: -120px;
+    animation: floatMist2 40s infinite alternate ease-in-out;
+}
+
+@keyframes floatMist1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(80px, 60px) scale(1.1); }
+}
+
+@keyframes floatMist2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-80px, -60px) scale(1.08); }
+}
+
+/* ==========================================================================
+   LAYOUTS E VIEWPORT SLIDES (100dvh Rígido)
+   ========================================================================== */
+#experienceContainer {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    z-index: 10; /* Sempre no topo das camadas físicas do Canvas e fundo */
+}
+
+
+/* Força cada ato a ser um slide perfeitamente enquadrado */
+.act-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Paddings rigorosos: lateral mínima 24px, vertical 48px + Safe Area do dispositivo */
+    padding: calc(48px + env(safe-area-inset-top, 0px)) 24px calc(48px + env(safe-area-inset-bottom, 0px)) 24px;
+}
+
+/* Área interna de conteúdo (zona segura centralizada verticalmente) */
+.content-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    gap: 36px; /* Espaço negativo constante entre os blocos (32px a 48px) */
+}
+
+/* ==========================================================================
+   TIPOGRAFIA MOBILE (Especificações Estritas)
+   ========================================================================== */
+.story-text-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 36px; /* Espaço elástico entre blocos */
+}
+
+.story-text-container.min-h-text {
+    min-height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.story-text {
+    font-size: 17px; /* 16px até 18px */
+    font-weight: 300;
+    line-height: 1.7; /* Espaçamento entre linhas 1.7 */
+}
+
+.text-gold {
+    color: var(--btn-gold-border);
+    font-family: var(--font-title);
+    font-size: 34px; /* Título 32px até 40px */
+    font-style: italic;
+    line-height: 1.3;
+    text-shadow: 0 2px 12px rgba(235, 208, 131, 0.3);
+}
+
+.text-gold-soft {
+    color: rgba(235, 208, 131, 0.85);
+    font-weight: 300;
+}
+
+.text-gold-dark {
+    color: var(--btn-gold-border);
+    font-family: var(--font-title);
+    font-size: 20px; /* Subtítulo 18px a 22px */
+    font-style: italic;
+    text-shadow: 0 1px 6px rgba(235, 208, 131, 0.25);
+}
+
+.text-white {
+    color: var(--white);
+    font-weight: 400;
+    font-size: 18px; /* Subtítulo 18px até 22px */
+}
+
+.text-white-soft {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 300;
+}
+
+.text-dark {
+    color: var(--dark-text);
+    font-weight: 400;
+}
+
+.text-dark-soft {
+    color: var(--dark-text-soft);
+    font-weight: 300;
+}
+
+.highlight-text {
+    font-size: 20px; /* Subtítulos: 18px a 22px */
+    font-family: var(--font-title);
+    font-weight: 600;
+    color: var(--dark-text);
+    text-shadow: 0 0 10px rgba(74, 14, 35, 0.15);
+}
+
+/* Nome Dela no Ato 2 */
+.romantic-title {
+    font-family: var(--font-title);
+    font-size: 38px; /* Títulos: 32px a 40px */
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-top: 10px;
+}
+
+.name-sparkle {
+    display: inline-block;
+    position: relative;
+    text-shadow: 0 2px 15px rgba(212, 106, 146, 0.25);
+    background: linear-gradient(135deg, var(--dark-text) 30%, var(--pink-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Títulos de Seção */
+.section-title {
+    font-family: var(--font-title);
+    font-size: 34px; /* Títulos: 32px a 40px */
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 0px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 12px rgba(74, 14, 35, 0.15);
+}
+
+.section-subtitle {
+    font-size: 18px; /* Subtítulos: 18px a 22px */
+    color: var(--dark-text-soft);
+    letter-spacing: 1.5px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BOTÕES MOBILE (Área de toque e ergonomia do polegar)
+   ========================================================================== */
+.btn-premium {
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    height: 56px; /* Altura mínima 56px */
+    width: 80%; /* Largura 80% da tela */
+    max-width: 310px; /* Trava ergonômica */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    /* Margem para ficar bem na zona de alcance do polegar */
+    margin-top: 16px;
+    z-index: 10;
+}
+
+.btn-premium span {
+    font-family: var(--font-text);
+    font-size: 16px; /* Confortável */
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--btn-text-plum);
+    background: linear-gradient(135deg, #fff0f5 0%, #ffd3e2 100%);
+    border: 1px solid var(--btn-gold-border);
+    box-shadow: 0 6px 20px rgba(246, 159, 185, 0.25), 
+                inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    height: 100%;
+    width: 100%;
+    border-radius: 28px; /* Bordas 28px (metade de 56px para rounded-full) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 110%;
+    height: 130%;
+    transform: translate(-50%, -55%);
+    border-radius: 35px;
+    background: radial-gradient(circle, rgba(246, 159, 185, 0.3) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Botão de som flutuante */
+.music-toggle {
+    position: fixed;
+    top: calc(18px + env(safe-area-inset-top, 0px)); /* Posicionado de forma premium no topo */
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, rgba(255, 235, 244, 0.12) 0%, rgba(216, 93, 136, 0.04) 100%);
+    border: 1px solid rgba(235, 208, 131, 0.45);
+    box-shadow: 0 4px 15px rgba(212, 66, 146, 0.25), 
+                inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    color: var(--btn-gold-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.music-toggle:active {
+    transform: scale(0.92);
+}
+
+.music-toggle.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+/* ==========================================================================
+   ATO 3: TIMELINE (Compactada para caber no celular sem scroll)
+   ========================================================================== */
+.timeline-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-grow: 1;
+    max-height: 48vh; /* Evita que estoure a viewport */
+    padding: 10px 5px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.timeline-container::-webkit-scrollbar {
+    display: none;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, 
+                rgba(212, 175, 55, 0.15) 0%, 
+                var(--gold) 50%, 
+                rgba(212, 175, 55, 0.15) 100%);
+    transform: translateX(-50%);
+}
+
+.timeline-items-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timeline-item {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px; /* Reduzido para caber na tela sem scroll */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--btn-rose-mid);
+    border: 1.5px solid var(--btn-gold-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    z-index: 5;
+    box-shadow: 0 0 10px rgba(212, 66, 146, 0.4);
+}
+
+.timeline-content {
+    width: 82%;
+    background: linear-gradient(135deg, rgba(255, 235, 244, 0.1) 0%, rgba(216, 93, 136, 0.04) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(235, 208, 131, 0.25);
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(212, 66, 146, 0.15);
+}
+
+.timeline-content p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-satin-light);
+}
+
+/* ==========================================================================
+   ATO 4: ALbum DE FOTOS (POLAROID CARROUSEL 9:16 CINEMA)
+   ========================================================================== */
+.polaroid-gallery-wrapper {
+    position: relative;
+    width: 100%;
+    height: 42vh; /* Altura compactada para celulares */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.polaroid-card-v2 {
+    position: absolute;
+    width: 195px; /* Ajustado para enquadrar perfeitamente */
+    background-color: var(--white);
+    padding: 8px 8px 18px 8px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3), 
+                0 2px 8px rgba(212, 66, 146, 0.15);
+    border-radius: 4px;
+    border: 1px solid rgba(235, 208, 131, 0.15);
+    cursor: pointer;
+}
+
+.polaroid-image-wrapper {
+    width: 100%;
+    aspect-ratio: 9 / 16; /* Proporção Retangular 9:16 vertical cinematográfica */
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--bg-light-2);
+}
+
+.polaroid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center; /* Enquadramento central do rosto/corpo */
+    filter: sepia(0.06) contrast(0.96) saturate(1.05);
+}
+
+.polaroid-caption {
+    font-family: var(--font-title);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--btn-text-plum) !important;
+    padding: 6px 2px 0 2px;
+    min-height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.3;
+}
+
+.polaroid-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.btn-nav {
+    background: none;
+    border: 1px solid rgba(235, 208, 131, 0.45);
+    color: var(--btn-gold-border);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 10px rgba(212, 66, 146, 0.15);
+    transition: all 0.2s ease;
+}
+
+.btn-nav:active {
+    transform: scale(0.9);
+}
+
+.btn-nav:disabled {
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.photo-counter {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--dark-text-soft);
+    letter-spacing: 1px;
+}
+
+/* Polaroid Expandida (Overlay Morph) */
+.polaroid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.overlay-blur-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(13, 11, 12, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 1;
+}
+
+.polaroid-card-expanded {
+    position: relative;
+    width: 100%;
+    max-width: 285px; /* Enquadramento mobile seguro */
+    background-color: var(--white);
+    padding: 10px 10px 24px 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    border-radius: 6px;
+    border: 1.5px solid rgba(235, 208, 131, 0.35);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+}
+
+.polaroid-image-wrapper-expanded {
+    width: 100%;
+    aspect-ratio: 9 / 16; /* Mantém a proporção do pôster na expansão */
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: var(--bg-light-2);
+}
+
+.polaroid-image-wrapper-expanded img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.polaroid-caption-expanded {
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--btn-text-plum) !important;
+    padding-top: 10px;
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.btn-close-expanded {
+    background: transparent;
+    border: 1px solid var(--btn-rose-base);
+    color: var(--btn-text-plum);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-family: var(--font-text);
+    font-size: 13px;
+    align-self: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-close-expanded:active {
+    transform: scale(0.95);
+    background-color: rgba(246, 159, 185, 0.1);
+}
+
+/* ==========================================================================
+   ATO 6: GLOW CARD
+   ========================================================================== */
+.glow-card-react {
+    background: linear-gradient(135deg, rgba(255, 235, 244, 0.12) 0%, rgba(216, 93, 136, 0.04) 100%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 24px;
+    border: 1.5px solid rgba(235, 208, 131, 0.35); /* Borda dourada baseada no botão */
+    box-shadow: 0 12px 35px rgba(212, 66, 146, 0.3), 
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.15);
+    width: 100%;
+}
+
+/* ==========================================================================
+   ATO 7: ENVELOPE E CARTA 3D
+   ========================================================================== */
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 195px;
+    margin: 25px auto;
+    perspective: 1000px;
+}
+
+.envelope-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 5%;
+    width: 90%;
+    height: 15px;
+    background: radial-gradient(ellipse at center, rgba(74, 14, 35, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #fba8c7 0%, #f48ab0 100%);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 15px 40px rgba(74, 14, 35, 0.22), inset 0 -4px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    z-index: 2;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.envelope:hover {
+    transform: translateY(-4px) rotateX(2deg);
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    z-index: 3;
+}
+
+.top-flap {
+    top: 0;
+    left: 0;
+    border-width: 98px 140px 0 140px;
+    border-color: #fdc2d5 transparent transparent transparent;
+    filter: drop-shadow(0 3px 4px rgba(74, 14, 35, 0.12));
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.5s ease-in-out;
+    z-index: 5;
+}
+
+.left-flap {
+    top: 0;
+    left: 0;
+    border-width: 97.5px 0 97.5px 140px;
+    border-color: transparent transparent transparent #fa9bc0;
+    z-index: 4;
+}
+
+.right-flap {
+    top: 0;
+    right: 0;
+    border-width: 97.5px 140px 97.5px 0;
+    border-color: transparent #fa9bc0 transparent transparent;
+    z-index: 4;
+}
+
+.pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 97.5px 140px 97.5px 140px;
+    border-color: transparent #e280a5 #e280a5 #e280a5;
+    border-radius: 0 0 12px 12px;
+    z-index: 4;
+    filter: drop-shadow(0 -3px 8px rgba(74, 14, 35, 0.08));
+}
+
+.wax-seal {
+    position: absolute;
+    top: 98px;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe39a 0%, #d4af37 60%, #b08d1c 100%);
+    box-shadow: 
+        0 6px 15px rgba(74, 14, 35, 0.32), 
+        inset 0 2px 4px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s ease-in-out;
+}
+
+.envelope:hover .wax-seal {
+    transform: translate(-50%, -50%) scale(1.1) rotate(6deg);
+}
+
+.seal-heart {
+    font-size: 1.25rem;
+    color: var(--white);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+}
+
+.letter {
+    position: absolute;
+    top: 5px;
+    left: 12px;
+    width: 256px;
+    height: 180px;
+    background-color: #fdfbf7;
+    background-image: 
+        linear-gradient(rgba(235, 208, 131, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(253, 251, 247, 0.5) 100%);
+    background-size: 100% 24px, cover;
+    border-radius: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    z-index: 2;
+    padding: 16px;
+    box-shadow: 0 4px 15px rgba(74, 14, 35, 0.08);
+    overflow: hidden;
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                height 1.2s cubic-bezier(0.25, 1, 0.5, 1),
+                top 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.letter-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pink-premium) transparent;
+}
+
+.letter-inner::-webkit-scrollbar {
+    width: 2px;
+}
+
+.letter-inner::-webkit-scrollbar-thumb {
+    background-color: var(--pink-premium);
+}
+
+.letter-title {
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    color: var(--pink-dark) !important;
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.letter-text {
+    font-size: 13px;
+    color: var(--btn-text-plum) !important;
+    line-height: 1.7; /* Line height 1.7 */
+    margin-bottom: 16px;
+    font-weight: 300;
+    white-space: pre-line;
+}
+
+.letter-signature {
+    margin-top: auto;
+    font-size: 13px;
+    text-align: right;
+    color: var(--dark-text-soft) !important;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+}
+
+.letter-signature.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-signature .handwritten {
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--pink-dark) !important;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.envelope.open .top-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-185px);
+    height: 335px;
+    top: 0;
+    z-index: 6;
+    box-shadow: 0 15px 40px rgba(74, 14, 35, 0.18);
+}
+
+.envelope.open .wax-seal {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* ==========================================================================
+   ATO FINAL: ENCERRAMENTO (Efeito Ken Burns e escurecimento)
+   ========================================================================== */
+.bg-final-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.bg-final-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 28% 25%;
+    filter: saturate(0.85) contrast(1.15) brightness(0.72);
+}
+
+.vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(13, 11, 12, 0.88) 100%);
+    z-index: 2;
+}
+
+.final-z-index {
+    z-index: 5;
+    height: 100%;
+    justify-content: space-around;
+}
+
+.climax-text {
+    font-family: var(--font-title);
+    font-size: 20px; /* Subtítulos 18px a 22px */
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    padding: 0 8px;
+}
+
+.climax-subtext {
+    font-size: 18px; /* Subtítulos 18px a 22px */
+    font-weight: 300;
+    margin-top: 10px;
+}
+
+.grand-birthday-title {
+    font-family: var(--font-title);
+    font-size: 36px; /* Títulos: 32px a 40px */
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.text-pink-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--pink-premium) 50%, var(--pink-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(248, 187, 217, 0.3);
+}
+
+.final-words {
+    min-height: 160px;
+}
+
+.final-word-item {
+    font-size: 17px; /* Textos: 16px a 18px */
+    font-weight: 300;
+    margin-bottom: 12px;
+}
+
+.text-pink-soft {
+    color: var(--pink-premium);
+}
+
+.giant-heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.giant-heart {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 0 15px rgba(212, 67, 146, 0.4));
+    animation: cinematicPulseReact 2.5s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+#finalThankYou {
+    font-size: 20px; /* Subtítulos: 18px a 22px */
+    font-style: italic;
+}
+
+.black-curtain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    background-color: var(--black-cinema);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.the-end-text {
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE EXTRA (Telas com menos de 700px de altura vertical, ex. iPhone SE)
+   ========================================================================== */
+@media screen and (max-height: 690px) {
+    .act-content {
+        padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px)) 16px;
+    }
+    .content-wrapper {
+        gap: 20px;
+    }
+    .story-text-container {
+        gap: 20px;
+    }
+    .story-text {
+        font-size: 16px;
+    }
+    .text-gold {
+        font-size: 32px;
+    }
+    .romantic-title {
+        font-size: 32px;
+    }
+    .section-title {
+        font-size: 32px;
+    }
+    .section-subtitle {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+    .timeline-container {
+        max-height: 42vh;
+    }
+    .polaroid-gallery-wrapper {
+        height: 38vh;
+    }
+    .polaroid-card-v2 {
+        width: 165px;
+        padding: 6px 6px 16px 6px;
+    }
+    .polaroid-caption {
+        font-size: 11px;
+        min-height: 28px;
+    }
+    .btn-premium {
+        height: 52px;
+    }
+    .btn-premium span {
+        font-size: 15px;
+    }
+    .envelope-wrapper {
+        width: 250px;
+        height: 175px;
+        margin: 10px auto;
+    }
+    .envelope.open .letter {
+        transform: translateY(-165px);
+        height: 290px;
+    }
+    .letter-title {
+        font-size: 0.95rem;
+    }
+    .letter-text {
+        font-size: 11px;
+    }
+    .climax-text {
+        font-size: 18px;
+    }
+    .grand-birthday-title {
+        font-size: 32px;
+    }
+    .final-words {
+        min-height: 120px;
+    }
+    .final-word-item {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+}
+
+.story-text-container-accumulative {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Espaço adequado de respiro vertical */
+    margin-bottom: 16px;
+}
+
+/* Moldura dourada decorativa global da tela */
+.screen-frame {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow: inset 0 0 15px rgba(235, 208, 131, 0.12), 0 0 12px rgba(246, 159, 185, 0.1);
+    border-radius: 28px;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.frame-top-heart {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--gold);
+    font-size: 13px;
+    transition: background 1.5s ease;
+}
+
+.frame-bottom-heart {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 45%);
+    padding: 0 8px;
+    color: var(--gold);
+    font-size: 10px;
+    transition: background 1.5s ease;
+}
+
+/* Encaixes da moldura dourada adaptados dinamicamente */
+.screen-frame.act-1 .frame-top-heart,
+.screen-frame.act-7 .frame-top-heart {
+    background: #230715;
+}
+.screen-frame.act-1 .frame-bottom-heart,
+.screen-frame.act-7 .frame-bottom-heart {
+    background: #12020a;
+}
+
+.screen-frame.act-2 .frame-top-heart,
+.screen-frame.act-3 .frame-top-heart,
+.screen-frame.act-4 .frame-top-heart,
+.screen-frame.act-5 .frame-top-heart,
+.screen-frame.act-6 .frame-top-heart {
+    background: #fffbfd;
+}
+.screen-frame.act-2 .frame-bottom-heart,
+.screen-frame.act-3 .frame-bottom-heart,
+.screen-frame.act-4 .frame-bottom-heart,
+.screen-frame.act-5 .frame-bottom-heart,
+.screen-frame.act-6 .frame-bottom-heart {
+    background: #ffeef4;
+}
+
+/* Ato Branco (Ato 6) */
+.screen-frame.act-6 .frame-top-heart,
+.screen-frame.act-6 .frame-bottom-heart {
+    background: #ffffff;
+}
+
+.frame-arabesque {
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.85;
+}
+
+/* Borda dourada decorativa interna para o papel de carta */
+.letter-border-frame {
+    border: 1px solid rgba(235, 208, 131, 0.4);
+    border-radius: 6px;
+    padding: 12px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Divisores dourados entre as frases */
+.act1-divisor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    margin: 4px auto;
+    gap: 10px;
+}
+
+.divisor-line {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+
+.divisor-heart {
+    font-size: 12px;
+    color: var(--gold);
+    opacity: 0.85;
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.3);
+}
+
+/* Tipografia e cores do Ato 1 baseados na referência */
+.act1-title-gold,
+.act1-title-ref {
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-style: italic;
+    color: #fce3ec;
+    background: linear-gradient(to bottom, #ffffff 30%, #fbc2eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 10px rgba(248, 187, 217, 0.15);
+}
+
+.act1-text-pearl,
+.act1-text-ref {
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+    padding: 0 8px;
+}
+
+.act1-text-gold-soft,
+.act1-title-ref-gold {
+    font-family: var(--font-title);
+    font-size: 23px;
+    font-style: italic;
+    color: #f7a2c6;
+    background: linear-gradient(to bottom, #fbc2eb 0%, #e87ba8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.4;
+    padding: 0 5px;
+}
+
+.handwritten-inline {
+    font-style: italic;
+    font-weight: 600;
+    color: #e87ba8;
+    background: linear-gradient(to right, #fbc2eb, #d46a92);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    padding-right: 4px;
+}
+
+/* Botão Luxo Cinematográfico */
+.btn-cinematic {
+    position: relative;
+    height: 56px;
+    width: 80%;
+    max-width: 280px;
+    border-radius: 28px;
+    border: 1px solid var(--btn-gold-border);
+    background: linear-gradient(135deg, var(--btn-rose-top) 0%, var(--btn-rose-mid) 50%, var(--btn-rose-base) 100%); /* Degradê lírio rosa */
+    box-shadow: 0 4px 15px rgba(246, 159, 185, 0.25), 
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.85);
+    color: var(--btn-text-plum);
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-cinematic:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(246, 159, 185, 0.2);
+}
+
+
+.btn-heart-3d {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-10deg);
+    filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.15));
+}
+
+
+.w-full {
+    width: 100%;
+}
+
+.flex {
+    display: flex;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+/* Estilos Específicos do Jardim de Cartões Postais */
+.garden-area {
+    position: relative;
+    width: 100%;
+    height: 54vh;
+    perspective: 1000px;
+}
+
+.postal-back-card {
+    transition: all 0.25s ease-in-out;
+}
+
+.postal-back-card:hover {
+    box-shadow: inset 0 0 12px rgba(235, 208, 131, 0.15), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+.postal-airmail-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #d85d88,
+        #d85d88 8px,
+        #faf6eb 8px,
+        #faf6eb 16px,
+        #4a76a8 16px,
+        #4a76a8 24px,
+        #faf6eb 24px,
+        #faf6eb 32px
+    );
+    border-radius: 6px 6px 0 0;
+}
+
+.golden-envelope-card {
+    transition: all 0.3s ease;
+}
+
+.golden-envelope-card:hover {
+    transform: scale(1.04) translateY(-4px) !important;
+}
+
+.postal-card-3d-container {
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    overflow: visible;
+}
+
+/* Sobrescritas de contraste para Atos com fundo claro */
+.act-5-wrapper .act1-title-ref,
+.act-6-wrapper .act1-title-ref {
+    color: var(--dark-text) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--dark-text) !important;
+    text-shadow: none !important;
+}
+
+.act-5-wrapper .act1-text-ref,
+.act-6-wrapper .act1-text-ref {
+    color: var(--dark-text) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--dark-text) !important;
+}
+
+.act-5-wrapper .act1-title-ref-gold,
+.act-6-wrapper .act1-title-ref-gold {
+    color: var(--pink-dark) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--pink-dark) !important;
+    text-shadow: 0 1px 4px rgba(212, 106, 146, 0.15) !important;
+}
+
+.act-5-wrapper .act1-text-ref.text-dark-soft,
+.act-6-wrapper .act1-text-ref.text-dark-soft {
+    color: var(--dark-text-soft) !important;
+    -webkit-text-fill-color: var(--dark-text-soft) !important;
+}
